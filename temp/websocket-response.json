@@ -1,0 +1,57 @@
+{
+    "state": { 
+        "running": false,
+        "paused": false,
+        "waiting": false,
+        "finished": false,
+        "winner": null
+    },
+    "paddle": {
+        "y": 0
+    },
+    "pongsize": 0,
+    "playerinfo": {
+        "index": 0
+    },
+    "players": [
+        {
+            "nickname": "Player 1",
+            "index": 0
+        },
+        {
+            "nickname": "Player 2",
+            "index": 1
+        }
+    ],
+    "levelinfo": {
+        "level": 1,
+        "name": "Level 1",
+        "ballsize": 10
+    },
+    "balls": [
+        {
+            "y": 0,
+            "x": 0
+        },
+        {
+            "y": 0,
+            "x": 0
+        }
+    ],
+    "objects": [
+        {
+            "class": "point",
+            "height": 10,
+            "width": 10,
+            "y": 0,
+            "x": 0
+        },
+        {
+            "class": "box",
+            "height": 10,
+            "width": 10,
+            "y": 0,
+            "x": 0
+        }
+    ]
+}

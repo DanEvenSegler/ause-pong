@@ -1,0 +1,273 @@
+@font-face {
+    font-family: 'MatrixSans-Print';
+    src: url('../../shared/font/MatrixSans-Print.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+::selection {
+    background: black;
+    color: white;
+}
+
+.create-game-modal {
+    height: 100vh;
+    width: 100%;
+    position: absolute;
+    z-index: 4;
+    top: 0;
+}
+
+.create-game-modal .container {
+    width: 600px;
+    background-color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 18px;
+    padding: 10px;
+}
+
+
+@media (max-width: 680px) {
+    .create-game-modal .container {
+        width: calc(100% - 80px);
+    }
+}
+
+.title {
+    font-family: 'MatrixSans-Print';
+    font-size: 40px;
+    color: black;
+    text-align: center;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.sub_title {
+    font-family: 'MatrixSans-Print';
+    font-size: 30px;
+    color: black;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.left_title {
+    font-family: 'MatrixSans-Print';
+    font-size: 25px;
+    color: black;
+    text-align: left;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.slide_container {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: center;
+}
+
+.right_title {
+    font-family: 'MatrixSans-Print';
+    font-size: 25px;
+    color: black;
+    text-align: right;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.text_input {
+    padding: 10px;
+    background-color: rgb(255 255 255);
+    border-radius: 10px;
+    width: 50%;
+    margin-left: 25%;
+    margin-right: 25%;
+    height: 50px;
+    font-family: 'MatrixSans-Print';
+    font-size: 25px;
+    color: black;
+    border: 3px solid black;
+    transition: 0.3s;
+    text-align: center;
+
+}
+
+.choose_button_line {
+    background-color: rgb(255 255 255);
+    border-radius: 10px;
+    width: 86px;
+    height: 40px;
+    font-family: 'MatrixSans-Print';
+    font-size: 25px;
+    color: black;
+    border: 3px solid black;
+    transition: 0.3s;
+    text-align: center;
+    cursor: pointer;
+}
+
+.choose_button_control {
+    background-color: rgb(0, 0, 0);
+    width: 40px;
+    height: 40px;
+    font-family: 'MatrixSans-Print';
+    font-size: 25px;
+    color: black;
+    border: 3px solid black;
+    transition: 0.3s;
+    text-align: center;
+    border-radius: 10px;
+    top: -3px;
+    position: relative;
+    margin-left: -3px;
+    transition: 0.3s;
+}
+
+.create-game-modal .divider {
+    height: 3px;
+    width: 90%;
+    margin-left: 5%;
+    margin-right: 5%;
+    background: black;
+    border-radius: 20px;
+}
+
+.create-game-modal .button {
+    height: 45px;
+    width: 100%;
+    background: black;
+    border: solid 3px black;
+    font-family: 'MatrixSans-Print';
+    font-size: 25px;
+    border-radius: 10px;
+    margin-right: 5%;
+    margin-top: 4%;
+    color: white;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: white;
+    color: black;
+    transition: 0.3s;
+}
+
+@media (max-width: 627px) {
+    .left_title {
+        /* display: none !important; */
+    }
+
+    .right_title {
+        /* display: none !important; */
+    }
+
+    .choose_button_line {
+        /* margin-left: 50%; */
+        /* transform: translateX(-50%); */
+    }
+}
+
+.slider-btn-right .choose_button_control {
+    float: right;
+    margin-right: -3px;
+    transition: 0.3s;
+    position: relative;
+    margin-left: 0;
+}
+
+@media (min-width: 627px) {
+    .left_title {
+        display: block !important;
+    }
+
+    .right_title {
+        display: block !important;
+    }
+
+    .slide_container {
+        flex-direction: row;
+    }
+}
+
+.join-session-modal {
+    height: 100vh;
+    width: 100%;
+    position: absolute;
+    background: rgb(24 24 24 / 50%);
+    z-index: 4;
+    top: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+
+.join-session-modal.fade-in {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+.join-session-modal .container {
+    width: 600px;
+    background-color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 18px;
+    padding: 10px;
+}
+
+
+@media (max-width: 680px) {
+    .join-session-modal .container {
+        width: calc(100% - 40px);
+    }
+}
+
+.join-session-modal .divider {
+    height: 3px;
+    width: 90%;
+    margin-left: 5%;
+    margin-right: 5%;
+    background: black;
+    border-radius: 20px;
+}
+
+.join-session-modal .button {
+    height: 45px;
+    width: 100%;
+    background: black;
+    border: solid 3px black;
+    font-family: 'MatrixSans-Print';
+    font-size: 25px;
+    border-radius: 10px;
+    margin-right: 5%;
+    margin-top: 4%;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+}
+
+.join-session-modal .button:hover {
+    background: white;
+    color: black;
+    transition: 0.3s;
+}

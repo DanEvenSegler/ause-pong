@@ -1,0 +1,172 @@
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEVEL-Editor</title>
+    <link href="../editor/css/editor.css" rel="stylesheet" type="text/css">
+    <link rel="icon" href="../shared/img/PONG_Logo_small_fv.png">
+</head>
+
+<body>
+    <div id="warning-container" class="warning-container">
+        <p>DIE DATEI KONNTE NICHT GELADEN WERDEN!</p>
+    </div>
+
+    <div class="mobile-container">
+        <img src="../shared/img/PONG_Logo_fv.png" height="150px" width="150px" alt="PONG-Logo" />
+        <div class="container">
+
+            <div class="mobile-box">
+
+                LADE SPIEL
+                <div class="divider"></div>
+                <button onclick="loadGameFile()">SPIEL LADEN</button>
+                <button onclick="toggleCreateGame()">SPIEL ERSTELLEN</button>
+            </div>
+        </div>
+    </div>
+    <div class="desktop-container">
+        <div class="game-panel-center">
+            <div id="game-panel" class="game-panel">
+                <div id="paddle_left" class="player-indicator-left"></div>
+                <div id="game-editor-window" class="game-editor-window">
+                    <div class="middle-line"></div>
+                    <div id="object-container" class="grid"></div>
+                </div>
+                <div id="paddle_right" class="player-indicator-right"></div>
+            </div>
+        </div>
+
+        <div class="side-panel">
+            <div class="container">
+                <p class="settings-heading">TOOLS</p>
+                <div class="divider"></div>
+                <div class="tool-list">
+                    <button class="tool-btn active" tool="1" onclick="setTool(this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-cursor-fill" viewBox="0 0 16 16">
+                            <path
+                                d="M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103z" />
+                        </svg>
+                    </button>
+                    <button class="tool-btn" tool="2" onclick="setTool(this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-trash3-fill" viewBox="0 0 16 16">
+                            <path
+                                d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5Zm-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5ZM4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5Z" />
+                        </svg>
+                    </button>
+                    <button class="tool-btn" tool="3" onclick="setTool(this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-square-fill" viewBox="0 0 16 16">
+                            <path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2z" />
+                        </svg>
+                    </button>
+                    <!-- <button class="tool-btn" tool="4" onclick="setTool(this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-circle-fill" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="8" />
+                        </svg>
+                    </button> -->
+                </div>
+
+                <p class="settings-heading">OBJ.-EIGENSCHAFTEN</p>
+                <div class="divider"></div>
+                <div id="object-edit" class="tool-list">
+                    <div class="settings_title">Objekt-Typ</div>
+                    <select class="settings_input" onchange="updateObject(this)" id="object_type">
+                        <option value="box">Box</option>
+                        <!-- <option value="point">Kreis</option> -->
+                    </select>
+                </div>
+
+                <p class="settings-heading">LVL.-EIGENSCHAFTEN</p>
+                <div class="divider"></div>
+                <div id="level_properties" class="tool-list">
+                    <div class="settings_title">Level-Name</div>
+                    <input id="level_name" class="settings_input" maxlength="20" minlength="1"></input>
+
+                    <div class="settings_title">Anzahl Bälle</div>
+                    <input id="ball_amount" class="settings_input" type="number" max="20" min="1" value="1"></input>
+
+                    <div class="settings_title">Ball-Größe</div>
+                    <input id="ball_size" class="settings_input" type="number" min="1" value="1"></input>
+
+                    <div class="settings_title">Ball-Geschwindigkeit</div>
+                    <input id="ball_speed" class="settings_input" type="number" min="1" max="100" value="25"></input>
+
+                    <div class="settings_title">Schläger-Größe</div>
+                    <input id="pong_size" class="range_input" type="range" min="2" max="50" value="50" step="2"
+                        oninput="setPaddleSize()"></input>
+                </div>
+                <button class="delete-level-btn" onclick="deleteLevel()">LEVEL LÖSCHEN</button>
+            </div>
+        </div>
+        <div class="bottom-panel">
+            <div class="level-list">
+                <div id="level-btn-list" class="container">
+                    <button class="add-level-btn" onclick="createNewLevel()">+</button>
+                </div>
+            </div>
+            <div class="port-panel">
+                <div class="divider"></div>
+                <button class="action-btn" onclick="loadGameFile()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-folder2-open" viewBox="0 0 16 16">
+                        <path
+                            d="M1 3.5A1.5 1.5 0 0 1 2.5 2h2.764c.958 0 1.76.56 2.311 1.184C7.985 3.648 8.48 4 9 4h4.5A1.5 1.5 0 0 1 15 5.5v.64c.57.265.94.876.856 1.546l-.64 5.124A2.5 2.5 0 0 1 12.733 15H3.266a2.5 2.5 0 0 1-2.481-2.19l-.64-5.124A1.5 1.5 0 0 1 1 6.14V3.5zM2 6h12v-.5a.5.5 0 0 0-.5-.5H9c-.964 0-1.71-.629-2.174-1.154C6.374 3.334 5.82 3 5.264 3H2.5a.5.5 0 0 0-.5.5V6zm-.367 1a.5.5 0 0 0-.496.562l.64 5.124A1.5 1.5 0 0 0 3.266 14h9.468a1.5 1.5 0 0 0 1.489-1.314l.64-5.124A.5.5 0 0 0 14.367 7H1.633z" />
+                    </svg>
+                </button>
+                <button class="action-btn" onclick="saveGameFile()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-download" viewBox="0 0 16 16">
+                        <path
+                            d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z" />
+                        <path
+                            d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z" />
+                    </svg>
+                </button>
+                <div class="divider"></div>
+                <button class="create-btn" onclick="toggleCreateGame()">SPIEL ERSTELLEN</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="create-game-modal" class="create-game-modal">
+        <div class="container">
+            <p class="title">SPIEL ERSTELLEN</p>
+            <div class="divider"></div>
+            <p class="sub_title">SPIELMODUS</p>
+            <div class="slide_container">
+                <p class="left_title">EINZELSPIELER</p>
+                <div class="choose_button_line" onclick="setMode(this)">
+                    <div class="choose_button_control"></div>
+                </div>
+                <p class="right_title">MEHRSPIELER</p>
+            </div>
+            <button class="button" onclick="toggleJoin(), setSessionID()">SPIEL ERSTELLEN</button>
+            <button class="button" onclick="toggleCreateGame()">SCHLIEßEN</button>
+        </div>
+    </div>
+
+    <div id="session-share-modal" class="join-session-modal">
+        <div class="container">
+            <p class="title">SPIEL-ID</p>
+            <div class="divider"></div>
+            <p class="sub_title">TEILE DIESE SPIEL-ID MIT DEINEN FREUNDEN</p>
+            <input id="session_id" class="text_input" maxlength="20" minlength="1" readonly></input>
+            <button class="button" onclick="enterGame()">SPIEL BEITRETEN</button>
+            <button class="button" onclick="toggleJoin()">SCHLIEßEN</button>
+        </div>
+    </div>
+
+    <script src="../editor/js/level-handler.js"></script>
+    <script src="../editor/js/file-handler.js"></script>
+    <script src="../editor/js/tool-handler.js"></script>
+    <script src="../editor/js/drag-scroll.js"></script>
+    <script src="../editor/js/game-modal.js"></script>
+    <script src="../editor/js/create-game.js"></script>
+</body>
+
+</html>

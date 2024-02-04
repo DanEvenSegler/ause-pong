@@ -1,0 +1,17 @@
+{
+  "author": "Dan Even Segler & Tom Augustin",
+  "name": "pong",
+  "version": "0.0.1",
+  "description": "PONG with Websocket Multiplayer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node ./server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "path": "^0.12.7",
+    "uuid": "^9.0.0",
+    "ws": "^8.13.0"
+  },
+  "license": "ISC"
+}

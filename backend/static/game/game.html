@@ -1,0 +1,47 @@
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play PONG!</title>
+    <link href="../game/css/game.css" rel="stylesheet" type="text/css">
+    <link rel="icon" href="../shared/img/PONG_Logo_small_fv.png">
+</head>
+
+<body>
+    <div style="position: absolute;">
+        <!-- <button onclick="initPlayer()">Register Player</button> -->
+        <button onclick="startGane()">Start Game</button>
+        <button onclick="stopGame()">Pause Game</button>
+        <button onclick="toggleGyro(event)" style="background: red;">Gyro</button>
+    </div>
+    <div class="mobile-container">
+        <div class="mobile-info-container">
+            <div class="game-panel-center">
+                <div class="title">Drehe Dein Gerät!</div>
+            </div>
+            <img src="../shared/img/arrow.png" class="img" alt="Turn device" />
+        </div>
+    </div>
+    <div class="desktop-container">
+        <div class="game-panel-center">
+            <div id="game-panel" class="game-panel">
+                <div id="level-name" class="title">LEVEL 1</div>
+                <div id="paddle_left" class="player-indicator-left player-paddle"></div>
+                <div id="game-editor-window" class="game-editor-window">
+                    <div class="middle-line"></div>
+                    <div id="object-container" class="grid"></div>
+                </div>
+                <div id="paddle_right" class="player-indicator-right player-paddle"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../game/js/resize-handler.js"></script>
+    <script src="../game/js/websocket-handler.js"></script>
+    <script src="../game/js/state-handler.js"></script>
+    <script src="../game/js/game-render.js"></script>
+    <script src="../game/js/input-handler.js"></script>
+</body>
+
+</html>

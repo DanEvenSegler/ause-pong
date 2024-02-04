@@ -1,0 +1,38 @@
+{
+    "levels": [
+    {
+        "name": "Level 1",
+        "pongsize": 50,
+        "balls": {
+            "amount": 2,
+            "speed": 1,
+            "size": 1
+        },
+        "objects": [
+            {
+                "id": 1,
+                "type": "box",
+                "x": 500,
+                "y": 20
+            }
+        ]
+    },
+    {
+        "name": "Level 2",
+        "pongsize": 25,
+        "balls": {
+            "amount": 1,
+            "speed": 1,
+            "size": 1
+        },
+        "objects": [
+            {
+                "id": 4,
+                "type": "box",
+                "x": 500,
+                "y": 100
+            }
+        ]
+    }
+]
+}

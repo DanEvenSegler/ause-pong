@@ -1,0 +1,150 @@
+@font-face {
+    font-family: 'MatrixSans-Print';
+    src: url('../../shared/font/MatrixSans-Print.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.scroll-container {
+    height: calc(100vh - 40px);
+    width: calc(100% - 40px);
+    overflow: auto;
+    padding: 20px;
+}
+
+.scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+.container {
+    font-family: 'Nunito';
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-width: 1300px;
+    justify-content: center;
+    align-content: center;
+    position: relative;
+    align-items: center;
+}
+
+.score_container {
+    font-family: 'Nunito';
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-width: 1300px;
+    justify-content: center;
+    align-content: center;
+    position: relative;
+    align-items: center;
+}
+
+.score_container .box {
+    padding: 10px;
+    background-color: rgb(255 255 255);
+    border-radius: 20px;
+    float: left;
+    width: 610px;
+    height: 25px;
+    margin-bottom: 20px;
+    margin-right: 20px;
+    font-family: 'MatrixSans-Print';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: black;
+    border: 3px solid white;
+    transition: 0.3s;
+}
+
+.score_container .box:hover {
+    cursor: pointer;
+    background-color: black;
+    transition: 0.3s;
+    color: white;
+}
+
+.logo {
+    height:150px;
+    width:150px;
+    align-self: center;
+    margin-bottom: 100px;
+    margin-top: -400px;
+}
+
+.title {
+    float: left;
+    font-family: 'MatrixSans-Print';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: white;
+    margin-bottom: 80px;
+    text-align: center;
+}
+
+.title_container {
+    font-family: 'Nunito';
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-width: 1300px;
+    justify-content: center;
+    align-content: center;
+    position: relative;
+    align-items: center;
+    margin-top: -45px;
+    margin-bottom: 45px;
+}
+
+@media (min-width: 501px) {
+    .score_container {
+        transform: translate(-50%, -50%);
+        left: 50%;
+        top: 50%;
+        height: revert;
+    }
+}
+
+@media (min-width: 501px) {
+    .container {
+        transform: translate(-50%, -50%);
+        left: 50%;
+        top: 50%;
+        height: revert;
+    }
+}
+
+@media (min-width: 501px) {
+    .title_container {
+        transform: translate(-50%, -50%);
+        left: 50%;
+        top: 50%;
+        height: revert;
+    }
+}
+
+@media (max-width: 500px) {
+    .score_container .box {
+        width: calc(100% - 80px);
+        margin-right: 0;
+    }
+}

@@ -1,0 +1,32 @@
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIEL BEITRETEN</title>
+    <link href="../enter/css/enter.css" rel="stylesheet" type="text/css">
+    <link rel="icon" href="../shared/img/PONG_Logo_small_fv.png">
+</head>
+
+<body>
+    <div id="warning-container" class="warning-container">
+        <p>ES WURDE KEIN SPIEL MIT DER ID GEFUNDEN!</p>
+    </div>
+
+    <div class="join-session-modal">
+        <div class="container">
+            <p class="title">SPIEL-ID</p>
+            <div class="divider"></div>
+            <p class="sub_title">GIB DIE SPIEL-ID EIN</p>
+            <input id="session_id" class="text_input" maxlength="20" minlength="10" placeholder="SPIEL-ID"></input>
+            <br><br>
+            <p class="sub_title">SPIELERNAME</p>
+            <input id="nickname" class="text_input" maxlength="20" minlength="1" placeholder="SPIELERNAME"></input>
+            <button class="button" onclick="enterSession()">BEITRETEN</button>
+        </div>
+    </div>
+
+    <script src="../enter/js/enter.js"></script>
+</body>
+
+</html>

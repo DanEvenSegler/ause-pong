@@ -1,0 +1,45 @@
+{
+    "levels": [
+        {
+            "name": "Level 1",
+            "time": 0,
+            "rounds": 0,
+            "balls": [
+                {
+                    "size": 10,
+                    "speed": 1,
+                    "y": 0,
+                    "x": 0
+                },
+                {
+                    "size": 10,
+                    "speed": 1,
+                    "y": 0,
+                    "x": 0
+                }
+            ],
+            "objects": [
+                {
+                    "class": "point",
+                    "height": 10,
+                    "width": 10,
+                    "y": 0,
+                    "x": 0
+                },
+                {
+                    "class": "box",
+                    "height": 10,
+                    "width": 10,
+                    "y": 0,
+                    "x": 0
+                }
+            ]
+        },
+        {
+            "name": "Level 2",
+            "time": 0,
+            "rounds": 0,
+            "objects": []
+        }
+    ]
+}

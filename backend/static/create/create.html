@@ -1,0 +1,43 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play PONG!</title>
+    <link id="style" rel="stylesheet" href="../create/css/create.css">
+    <link rel="icon" href="../shared/img/PONG_Logo_small_fv.png">
+</head>
+
+<body>
+    <div class="create-game-modal">
+        <div class="container">
+            <p class="title">SPIEL ERSTELLEN</p>
+            <div class="divider"></div>
+            <p class="sub_title">SPIELMODUS</p>
+            <div class="slide_container">
+                <p class="left_title">EINZELSPIELER</p>
+                <div class="choose_button_line" onclick="setMode(this)">
+                    <div class="choose_button_control"></div>
+                </div>
+                <p class="right_title">MEHRSPIELER</p>
+            </div>
+            <button class="button" onclick="toggleJoin(), setSessionID()">SPIEL ERSTELLEN</button>
+        </div>
+    </div>
+
+    <div id="session-share-modal" class="join-session-modal">
+        <div class="container">
+            <p class="title">SPIEL-ID</p>
+            <div class="divider"></div>
+            <p class="sub_title">TEILE DIESE SPIEL-ID MIT DEINEN FREUNDEN</p>
+            <input id="session_id" class="text_input" maxlength="20" minlength="1" readonly></input>
+            <button class="button" onclick="enterGame()">SPIEL BEITRETEN</button>
+            <button class="button" onclick="toggleJoin()">SCHLIEßEN</button>
+        </div>
+    </div>
+
+    <script src="../create/js/interaction.js"></script>
+    <script src="../create/js/functions.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+--- Ablauf PONG-Spiel (desktop) ---
+
+Auswahl (start.html):
+
+- LEVEL-EDITOR -> Weiterleitung Level-editor
+- SPIEL-ERSTELLEN -> Weiterleitung auf Abfrage Game-Mode (mit vorgefertigtem Level)
+- BESTENLISTE -> Weiterleitung zur Bestenliste
+
+Level-editor (editor.html):
+
+- Erstellung eines/mehrerer Level -> Spiel erstellen -> Weiterleitung auf Abfrage Game-Mode
+- Hochladen eines/mehrerer bereits erstellten Level -> Spiel erstellen -> Weiterleitung auf Abfrage Game-Mode
+
+Game-Mode:
+
+- Singleplayer -> Weiterleitung zum Spielfeld -> Start nach 10s-Countdown
+- Multiplayer -> Session-ID wird als Message angezeigt -> Weiterleitung zum Spielfeld (pausiert bis andere Person joint danach 10s-Countdown)
+- Session-ID eingeben -> Weiterleitung zum Spielfeld (pausiertes Game beginnt nach Countdown)
+
+Game (SINGLEPLAYER):
+
+- Anzeige Level-Counter
+- Anzeige Spielzeit-Countdown (bis zum nächsten Level/Spielende)
+- Anzeige Tore (X/X)
+
+- Level wechselt nach 20s. Letztes Level nach 20s solange bis kein Unendschieden -> danach Weiterleitung Startmenu
+
+Game (MULTIPLAYER):
+
+- Anzeige Level-Counter
+- Anzeige Spielzeit-Countdown (bis zum nächsten Level/Spielende)
+- Anzeige Tore (X/X)
+
+- Level wechselt nach 20s. Letztes Level nach 20s solange bis kein Unendschieden -> danach Weiterleitung Bestenliste
+
+
+
+
+
+
+
+
+
+
+
+--- Ablauf PONG-Spiel (mobile) ---
+
+Auswahl (start.html):
+
+- SPIEL-ERSTELLEN -> Weiterleitung auf Abfrage Game-Mode (mit vorgefertigtem Level)
+- BESTENLISTE -> Weiterleitung zur Bestenliste
+
+
+Game-Mode:
+
+- Singleplayer -> Weiterleitung zum Spielfeld -> Start nach 5s-Countdown
+- Multiplayer -> Session-ID wird als Message angezeigt -> Weiterleitung zum Spielfeld (pausiert bis andere Person joint danach 10s-Countdown)
+- Session-ID eingeben -> Weiterleitung zum Spielfeld (pausiertes Game beginnt nach 10s-Countdown)
+
+Game (SINGLEPLAYER):
+
+- Anzeige Level-Counter
+- Anzeige Spielzeit-Countdown (bis zum nächsten Level/Spielende)
+- Anzeige Tore (X/X)
+
+- Level wechselt nach 20s. Letztes Level nach 20s solange bis kein Unendschieden -> danach Weiterleitung Startmenu
+
+Game (MULTIPLAYER):
+
+- Anzeige Level-Counter
+- Anzeige Spielzeit-Countdown (bis zum nächsten Level/Spielende)
+- Anzeige Tore (X/X)
+
+- Level wechselt nach 20s. Letztes Level nach 20s solange bis kein Unendschieden -> danach Weiterleitung Bestenliste

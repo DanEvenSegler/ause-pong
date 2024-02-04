@@ -1,0 +1,37 @@
+[
+    {
+        "sessionID": "N6EGNOF6033",
+        "gamemode": 0,
+        "state": { 
+            "level": 1,
+            "running": false,
+            "paused": false,
+            "waiting": false,
+            "finished": false,
+            "winner": null
+        },
+        "balls": [
+            {
+                "x": 0,
+                "y": 0,
+                "vx": 0,
+                "vy": 0
+            }
+        ],
+        "players": [
+            {
+                "nickname": "Player 1",
+                "y": 0,
+                "clientID": "312759d7-e3fc-4766-8343-731e9fc56795",
+                "index": 0
+            },
+            {
+                "nickname": "Player 2",
+                "y": 0,
+                "clientID": "12e66abc-0ff4-4a07-9b0b-85b6e99e15b1",
+                "index": 1
+            }
+        ],
+        "levels": []
+    }
+]
